@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirect WhatsApp</title>
+
+  <script>
+    // 1) EDIT THIS: WhatsApp number in international format, NO "+" and NO spaces.
+    // Example Italy: 393512345678
+    const PHONE = "393514244519";
+
+    // 2) EDIT THIS: Prefilled message
+    const MESSAGE = `Salve, ho visto una vostra pubblicità sui pacchetti SPA. Potrei avere maggiori informazioni e disponibilità? (Rif: Ads “Provincia di Trapani”)`;
+
+    // --- Do not edit below unless you want to change behavior ---
+    const encoded = encodeURIComponent(MESSAGE);
+
+    // Try app deep link first (mobile), fallback to web
+    const waApp = `whatsapp://send?phone=${PHONE}&text=${encoded}`;
+    const waWeb = `https://wa.me/${PHONE}?text=${encoded}`;
+
+    // Small delay helps some browsers register the redirect
+    window.onload = () => {
+      // Attempt app
+      window.location.href = waApp;
+
+      // Fallback to web after 700ms
+      setTimeout(() => {
+        window.location.href = waWeb;
+      }, 700);
+    };
+  </script>
+
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://wa.me/393514244519?text=Salve%2C%20ho%20visto%20una%20vostra%20pubblicit%C3%A0%20sui%20pacchetti%20SPA.%20Potrei%20avere%20maggiori%20informazioni%20e%20disponibilit%C3%A0%3F%20(Rif%3A%20Ads%20%E2%80%9CProvincia%20di%20Trapani%E2%80%9D)" />
+  </noscript>
+</head>
+
+<body style="font-family: Arial, sans-serif; padding: 24px;">
+  <h2>Stai per essere reindirizzato su WhatsApp…</h2>
+  <p>Se non succede nulla, clicca qui:</p>
+  <p>
+    <a id="link" href="#" style="font-size: 18px;">Apri WhatsApp</a>
+  </p>
+
+  <script>
+    const PHONE2 = "393514244519";
+    const MESSAGE2 = `Salve, ho visto una vostra pubblicità sui pacchetti SPA. Potrei avere maggiori informazioni e disponibilità? (Rif: Ads “Provincia di Trapani”)`;
+    document.getElementById("link").href =
+      `https://wa.me/${PHONE2}?text=${encodeURIComponent(MESSAGE2)}`;
+  </script>
+</body>
+</html>
